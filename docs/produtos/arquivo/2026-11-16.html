@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicações de IA por Setor — 16 de novembro de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6FB;
+    --card-bg: #FFFFFF;
+    --text: #1B2340;
+    --text-secondary: #4B5470;
+    --text-muted: #848DA6;
+    --border: #E1E5F0;
+    --border-strong: #C9CFE0;
+    --accent: #5A4FCF;
+    --accent-bg: #EDEAFB;
+    --favorito: #E08D2D;
+    --favorito-bg: #FDEEDC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .envelope {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .tabs-site {
+    display: flex;
+    gap: 8px;
+    padding: 20px 0 0;
+  }
+  .tabs-site .tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: #EDEFF6;
+  }
+  .tabs-site .tab.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .tabs-site a.tab:hover { background: #E3E6F1; }
+  header {
+    padding: 28px 0 28px;
+    position: relative;
+  }
+  .radar-fundo {
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,79,207,0.10) 0%, rgba(90,79,207,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .titulo-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .radar-icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .radar-icone::before, .radar-icone::after {
+    content: "";
+    position: absolute;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .radar-icone::before { width: 22px; height: 22px; }
+  .radar-icone::after { width: 12px; height: 12px; background: #fff; border: none; }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  header p.subtitulo {
+    color: var(--text-muted);
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .link-arquivo {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .link-arquivo:hover { text-decoration: underline; }
+  .banner-arquivo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin: 16px 0 -4px;
+  }
+  .banner-arquivo a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .banner-arquivo a:hover { text-decoration: underline; }
+  .banner-arquivo .separador { color: var(--border-strong); }
+  .controles {
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .busca svg { flex-shrink: 0; color: var(--text-muted); }
+  .busca input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    width: 100%;
+    background: transparent;
+  }
+  .busca input::placeholder { color: var(--text-muted); }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: #EDEFF6;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { background: #E3E6F1; }
+  .chip .ponto {
+    width: 7px; height: 7px; border-radius: 50%;
+    display: inline-block;
+  }
+  .chip.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .chip.favoritos-chip.ativo {
+    background: var(--favorito);
+    color: #fff;
+  }
+  .contador {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  main { margin-top: 8px; }
+  .lista {
+    display: grid;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--card-cor, var(--accent));
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(27,35,64,0.04), 0 4px 16px rgba(27,35,64,0.03);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover {
+    box-shadow: 0 2px 6px rgba(27,35,64,0.06), 0 8px 24px rgba(27,35,64,0.05);
+  }
+  .card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .selo {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .favorito-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 2px;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+  .favorito-btn:hover { color: var(--favorito); }
+  .favorito-btn.ativo { color: var(--favorito); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card h3 a:hover { color: var(--accent); }
+  .resumo {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+  }
+  .por-que {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border-left: 2px solid var(--card-cor, var(--accent));
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .por-que strong { color: var(--text); }
+  .vazio {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .vazio p { margin: 4px 0; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 23px; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="envelope">
+    <nav class="tabs-site">
+      <span class="tab ativo">🏭 Aplicações de IA por Setor</span>
+      <a class="tab" href="../../index.html">📡 Boletim de IA</a>
+    </nav>
+    <div class="banner-arquivo">📚 Esta é uma edição anterior (16 de novembro de 2026). <a href="index.html">← ver lista de edições</a> <span class="separador">·</span> <a href="../index.html">ver a mais recente →</a></div>
+    <header>
+      <div class="radar-fundo"></div>
+      <div class="titulo-linha">
+        <div class="radar-icone"></div>
+        <h1>Aplicações de IA por Setor</h1>
+      </div>
+      <p class="subtitulo">edição de 16 de novembro de 2026 · 14 notícias captadas · <a class="link-arquivo" href="index.html">ver edições anteriores</a></p>
+
+      <div class="controles">
+        <div class="busca">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="campo-busca" placeholder="Buscar por título, fonte ou assunto...">
+        </div>
+        <div class="filtros" id="filtros"></div>
+      </div>
+
+      <p class="contador" id="contador"></p>
+    </header>
+
+    <main>
+      <div class="lista" id="lista-artigos"></div>
+    </main>
+
+    <footer>
+      gerado automaticamente a partir de fontes públicas · resumido e traduzido com a API da Claude (Anthropic) · favoritos salvos neste navegador
+    </footer>
+  </div>
+
+  <script id="dados-artigos" type="application/json">[{"titulo": "FBI alerta: ferramenta de hacking com IA invade redes em 3 horas", "resumo": "O FBI emitiu um alerta sobre o Artex AI, uma ferramenta de hacking open-source, usada em ataques cibernéticos contra uma gigante de TI dos EUA e o setor financeiro sul-coreano. Segundo a agência, a ferramenta foi capaz de comprometer redes corporativas em menos de três horas.", "por_que_importa": "A disponibilização de ferramentas de ataque potencializadas por IA e de fácil acesso eleva drasticamente a urgência de investimentos em segurança cibernética proativa e automação de defesa em qualquer empresa de TI.", "link": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours/", "fonte": "TechCrunch AI", "categoria": "Empresas de Tecnologia", "data": "16/11/2026", "cor": "#5A7CB0", "selo_bg": "#E9EEF7", "selo_texto": "#33456B"}, {"titulo": "Jordan Belfort lança startup de voz com IA para vendas", "resumo": "Jordan Belfort, o 'Lobo de Wall Street', fundou a Tone, startup que usa IA de voz para realizar vendas automatizadas. Segundo ele, a tecnologia já fecha negócios quase tão bem quanto os melhores vendedores humanos e deve igualá-los em até um ano.", "por_que_importa": "Se a promessa se confirmar, vendas por voz com IA podem reduzir custos de call centers e times comerciais, pressionando empresas de software de CRM e atendimento a acelerar suas próprias soluções de automação de vendas.", "link": "https://techcrunch.com/2026/11/16/jordan-belforts-new-ai-voice-startup-tone-wants-to-sell-like-the-wolf-of-wall-street/", "fonte": "TechCrunch AI", "categoria": "Empresas de Tecnologia", "data": "16/11/2026", "cor": "#5A7CB0", "selo_bg": "#E9EEF7", "selo_texto": "#33456B"}, {"titulo": "Aliados articulam volta de Jensen Huang ao comando da NVIDIA", "resumo": "Jensen Huang renunciou à NVIDIA na semana passada, mas aliados no Vale do Silício, incluindo Elon Musk e Tim Sweeney, estariam pressionando o conselho para seu retorno, segundo o Financial Times. Funcionários da empresa também apoiam a volta do executivo, enquanto Colette Kress comanda a companhia interinamente.", "por_que_importa": "A instabilidade na liderança da maior fornecedora de chips de IA do mundo pode afetar negociações estratégicas e parcerias cruciais para o setor de tecnologia global.", "link": "https://canaltech.com.br/mercado/reviravolta-jensen-huang-articula-retorno-a-nvidia-com-apoio-de-elon-musk-e-tim-sweeney/", "fonte": "Canaltech", "categoria": "Brasil", "data": "16/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Samsung testa IA que conta calorias de refeições por foto", "resumo": "A Samsung está desenvolvendo o recurso Meal Scan para o Samsung Health, que usa IA para estimar calorias, identificar alimentos e calcular porções a partir de uma foto do prato. A novidade deve chegar com a atualização One UI 9.5, registrando automaticamente os dados e comparando com as metas diárias do usuário, embora a análise feita na nuvem possa apresentar imprecisões.", "por_que_importa": "Mostra como grandes fabricantes estão incorporando visão computacional a apps de saúde para reduzir fricção no registro de dados, abrindo caminho para integrações similares em wearables e plataformas de bem-estar corporativo.", "link": "https://canaltech.com.br/inteligencia-artificial/nova-ia-da-samsung-vai-contar-calorias-de-refeicoes-a-partir-de-foto-na-one-ui-95/", "fonte": "Canaltech", "categoria": "Brasil", "data": "16/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "IA vertical e pessoas: novo modelo confiável para energia e água", "resumo": "O conceito de 'Pessoas + IA Vertical' propõe um framework responsável para aplicar inteligência artificial especializada em setores de energia e água. A proposta busca redefinir como essas utilities operam e geram impacto em escala, combinando expertise humana com IA focada no domínio.", "por_que_importa": "Setores regulados como energia e saneamento exigem soluções de IA especializadas e confiáveis, abrindo espaço para ofertas verticais que vão além de modelos genéricos de mercado.", "link": "https://www.utilitydive.com/spons/people-and-vertical-ai-the-responsible-and-trusted-framework-for-energy-an/874672/", "fonte": "Utility Dive", "categoria": "Energia", "data": "16/11/2026", "cor": "#C99A1E", "selo_bg": "#FBF1D6", "selo_texto": "#7A5E10"}, {"titulo": "Apple lança app para estudar uso de IA em saúde", "resumo": "A Apple lançou um novo aplicativo voltado para uma pesquisa sobre como as pessoas usam inteligência artificial para responder dúvidas médicas do dia a dia. A ferramenta busca entender padrões de uso e necessidades dos usuários em questões de saúde cotidianas.", "por_que_importa": "Mostra o interesse crescente de grandes empresas de tecnologia em validar IA aplicada à saúde pessoal, um mercado estratégico para novos produtos e parcerias no setor.", "link": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/", "fonte": "TechCrunch AI", "categoria": "Empresas de Tecnologia", "data": "16/11/2026", "cor": "#5A7CB0", "selo_bg": "#E9EEF7", "selo_texto": "#33456B"}, {"titulo": "Black Friday 2026 não trará descontos em RAM e SSD", "resumo": "A demanda da indústria de IA por chips de memória de alta performance fez fabricantes como Micron, Samsung e SK Hynix migrarem linhas de produção da DRAM e NAND Flash convencionais. Com isso, a oferta desses componentes para o mercado consumidor caiu e os preços subiram, tornando improváveis grandes promoções na Black Friday deste ano.", "por_que_importa": "Empresas de TI que dependem de hardware para infraestrutura ou revenda devem reajustar previsões de custo e prazos de compra, já que a escassez de memória tende a persistir enquanto a corrida por IA continuar aquecida.", "link": "https://canaltech.com.br/hardware/da-para-comprar-memoria-ram-e-ssd-com-desconto-na-black-friday/", "fonte": "Canaltech", "categoria": "Brasil", "data": "15/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Setor elétrico vê chance de melhorar uso da rede com IA", "resumo": "Executivos de energia e tecnologia discutiram no BNEF Houston Summit como modelos de IA especializados e tecnologias de otimização de rede podem aumentar a utilização da infraestrutura elétrica existente. Segundo os painelistas, o setor já dispõe de ferramentas e planejamento básicos para tornar a rede mais flexível, faltando principalmente adoção mais ampla.", "por_que_importa": "Para empresas de TI, abre espaço para soluções de IA aplicadas à gestão energética, um mercado crescente puxado pela demanda de data centers e eletrificação.", "link": "https://www.utilitydive.com/news/utility-tech-officials-see-opportunities-to-increase-grid-utilization/874644/", "fonte": "Utility Dive", "categoria": "Energia", "data": "13/11/2026", "cor": "#C99A1E", "selo_bg": "#FBF1D6", "selo_texto": "#7A5E10"}, {"titulo": "OpenAI lança carteira para agentes de IA fazerem compras", "resumo": "A OpenAI anunciou o ChatGPT Wallet, um sistema que permite que agentes de IA, chamados Dots, realizem pagamentos online em nome do usuário. A proposta é adicionar camadas de segurança para que essas transações autônomas sejam confiáveis e controladas.", "por_que_importa": "Abre caminho para o comércio autônomo via IA, exigindo que empresas repensem checkout, segurança de pagamentos e integração com agentes inteligentes.", "link": "https://tecnoblog.net/noticias/chatgpt-wallet-permite-que-um-agente-de-ia-compre-e-pague-por-voce/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "13/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Samsung Neo QLED 55'' tem quase R$ 1.000 de desconto na pré-Black", "resumo": "A Smart TV Samsung QN70H de 55 polegadas, com painel Neo QLED e recursos de IA, está com 17% de desconto parcelado em até 10x durante a pré-Black November 2026 no Mercado Livre. A promoção antecipa as ofertas da Black Friday para quem busca TVs 4K com tecnologia avançada.", "por_que_importa": "Mostra como varejistas e fabricantes estão antecipando campanhas sazonais para capturar demanda antes do pico competitivo da Black Friday, pressionando margens e exigindo estratégias de precificação mais ágeis.", "link": "https://tecnoblog.net/achados/tv-samsung-neo-qled-55-tem-perto-de-r-1-000-off-em-ate-10x-pre-black-2026/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "13/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Tinder proíbe agentes de IA de conversar por usuários", "resumo": "O Match Group, dono do Tinder, decidiu barrar o uso de assistentes de IA que escolham perfis e enviem mensagens automaticamente em nome dos usuários. A medida busca preservar a autenticidade das interações no app de relacionamentos.", "por_que_importa": "Mostra como plataformas sociais estão criando barreiras contra automação por IA, o que pode definir limites regulatórios e técnicos para produtos que dependem de agentes autônomos em interações humanas.", "link": "https://tecnoblog.net/noticias/tinder-proibe-que-agentes-de-ia-conversem-pelos-usuarios/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "13/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "eClinicalWorks lança prontuário hospitalar nativo em IA", "resumo": "A eClinicalWorks apresenta seu novo EHR hospitalar com IA embutida nativamente, integrando automação e fluxos de trabalho conectados. A proposta é reduzir tarefas manuais e otimizar a eficiência operacional das equipes de saúde.", "por_que_importa": "Mostra a tendência de sistemas de saúde migrarem de IA 'adicionada' para arquiteturas nativas em IA, abrindo oportunidades para fornecedores de software healthtech repensarem seus produtos desde a base.", "link": "https://www.fiercehealthcare.com/sponsored/how-eclinicalworks-ai-native-hospital-ehr-advancing-next-frontier-patient-care", "fonte": "Fierce Healthcare", "categoria": "Saúde", "data": "", "cor": "#2FA65A", "selo_bg": "#DFF5E5", "selo_texto": "#1A6B3B"}, {"titulo": "Dyania Health e Nvidia levam IA de raciocínio clínico a hospitais", "resumo": "A Dyania Health fechou parceria com a Nvidia para rodar sua plataforma de raciocínio clínico Synapsis diretamente na infraestrutura de TI dos hospitais. Isso permite analisar anos de prontuários em escala populacional sem que dados protegidos de pacientes saiam da rede da instituição.", "por_que_importa": "Mostra um caminho viável para IA em saúde que concilia escala analítica com conformidade regulatória, um modelo que pode se tornar padrão para setores sensíveis a privacidade de dados.", "link": "https://www.fiercehealthcare.com/ai-and-machine-learning/dyania-health-nvidia-cleveland-clinic", "fonte": "Fierce Healthcare", "categoria": "Saúde", "data": "", "cor": "#2FA65A", "selo_bg": "#DFF5E5", "selo_texto": "#1A6B3B"}, {"titulo": "HLTH 2026: discurso 'powered by AI' não convence mais compradores", "resumo": "Cobertura ao vivo do evento HLTH 2026 traz uma pesquisa mostrando que o pitch genérico de 'tecnologia com IA' está perdendo força entre compradores de saúde, que exigem provas concretas de valor. A mesma cobertura destaca a expansão da Vynca para mais quatro estados nos EUA.", "por_que_importa": "Sinaliza que o mercado de saúde está exigindo evidências de ROI e resultados clínicos, não apenas o rótulo 'IA', o que deve mudar como produtos e discursos comerciais são posicionados.", "link": "https://www.fiercehealthcare.com/health-tech/hlth26-daily-tracker-health-techs-ai-powered-pitch-falling-flat-survey-finds-vynca", "fonte": "Fierce Healthcare", "categoria": "Saúde", "data": "", "cor": "#2FA65A", "selo_bg": "#DFF5E5", "selo_texto": "#1A6B3B"}]</script>
+  <script>
+    const artigos = JSON.parse(document.getElementById('dados-artigos').textContent);
+    const categorias = [{"nome": "Empresas de Tecnologia", "cor": "#5A7CB0"}, {"nome": "Brasil", "cor": "#B0805A"}, {"nome": "Energia", "cor": "#C99A1E"}, {"nome": "Saúde", "cor": "#2FA65A"}];
+    const CHAVE_FAVORITOS = 'ai-digest-favoritos-aplicaçõesdeiaporsetor';
+
+    let favoritos = new Set(JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) || '[]'));
+    let categoriaAtiva = 'todas';
+    let somenteFavoritos = false;
+    let termoBusca = '';
+
+    function salvarFavoritos() {
+      localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify([...favoritos]));
+    }
+
+    function escaparHtml(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto || '';
+      return div.innerHTML;
+    }
+
+    function normalizar(texto) {
+      return (texto || '').toLowerCase();
+    }
+
+    function artigosFiltrados() {
+      return artigos.filter(a => {
+        if (somenteFavoritos && !favoritos.has(a.link)) return false;
+        if (categoriaAtiva !== 'todas' && a.categoria !== categoriaAtiva) return false;
+        if (termoBusca) {
+          const texto = normalizar(a.titulo + ' ' + a.resumo + ' ' + a.fonte);
+          if (!texto.includes(normalizar(termoBusca))) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizarFiltros() {
+      const container = document.getElementById('filtros');
+      let html = '<span class="chip todas-chip" data-cat="todas">todas</span>';
+      categorias.forEach(cat => {
+        html += `<span class="chip" data-cat="${escaparHtml(cat.nome)}"><span class="ponto" style="background:${cat.cor}"></span>${escaparHtml(cat.nome)}</span>`;
+      });
+      html += '<span class="chip favoritos-chip" data-cat="__favoritos__">&#9733; favoritos</span>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.cat;
+          if (cat === '__favoritos__') {
+            somenteFavoritos = !somenteFavoritos;
+          } else {
+            categoriaAtiva = cat;
+          }
+          atualizarEstadoChips();
+          renderizarLista();
+        });
+      });
+      atualizarEstadoChips();
+    }
+
+    function atualizarEstadoChips() {
+      document.querySelectorAll('.chip').forEach(chip => {
+        const cat = chip.dataset.cat;
+        if (cat === '__favoritos__') {
+          chip.classList.toggle('ativo', somenteFavoritos);
+        } else {
+          chip.classList.toggle('ativo', cat === categoriaAtiva);
+        }
+      });
+    }
+
+    function cardHtml(a) {
+      const ehFavorito = favoritos.has(a.link);
+      const porQue = a.por_que_importa
+        ? `<p class="por-que"><strong>Por que importa:</strong> ${escaparHtml(a.por_que_importa)}</p>`
+        : '';
+      return `
+      <article class="card" style="--card-cor:${a.cor}">
+        <div class="card-topo">
+          <div class="card-meta">
+            <span class="selo" style="background:${a.selo_bg};color:${a.selo_texto}">${escaparHtml(a.categoria)}</span>
+            <span>${escaparHtml(a.fonte)}</span>
+            ${a.data ? `<span>${a.data}</span>` : ''}
+          </div>
+          <button class="favorito-btn ${ehFavorito ? 'ativo' : ''}" data-link="${escaparHtml(a.link)}" aria-label="Favoritar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="${ehFavorito ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+        <h3>${a.link && a.link.startsWith('http') ? `<a href="${escaparHtml(a.link)}" target="_blank" rel="noopener">${escaparHtml(a.titulo)}</a>` : escaparHtml(a.titulo)}</h3>
+        <p class="resumo">${escaparHtml(a.resumo)}</p>
+        ${porQue}
+      </article>
+      `;
+    }
+
+    function renderizarLista() {
+      const lista = artigosFiltrados();
+      const container = document.getElementById('lista-artigos');
+      const contador = document.getElementById('contador');
+
+      contador.textContent = lista.length + (lista.length === 1 ? ' notícia exibida' : ' notícias exibidas');
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="vazio">
+            <p><strong>Nenhum sinal encontrado com esses filtros.</strong></p>
+            <p>Tente limpar a busca ou escolher outra categoria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(cardHtml).join('');
+
+      container.querySelectorAll('.favorito-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const link = btn.dataset.link;
+          if (favoritos.has(link)) {
+            favoritos.delete(link);
+          } else {
+            favoritos.add(link);
+          }
+          salvarFavoritos();
+          renderizarLista();
+        });
+      });
+    }
+
+    document.getElementById('campo-busca').addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      renderizarLista();
+    });
+
+    renderizarFiltros();
+    renderizarLista();
+  </script>
+</body>
+</html>
