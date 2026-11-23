@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicações de IA por Setor — 23 de novembro de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6FB;
+    --card-bg: #FFFFFF;
+    --text: #1B2340;
+    --text-secondary: #4B5470;
+    --text-muted: #848DA6;
+    --border: #E1E5F0;
+    --border-strong: #C9CFE0;
+    --accent: #5A4FCF;
+    --accent-bg: #EDEAFB;
+    --favorito: #E08D2D;
+    --favorito-bg: #FDEEDC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .envelope {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .tabs-site {
+    display: flex;
+    gap: 8px;
+    padding: 20px 0 0;
+  }
+  .tabs-site .tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: #EDEFF6;
+  }
+  .tabs-site .tab.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .tabs-site a.tab:hover { background: #E3E6F1; }
+  header {
+    padding: 28px 0 28px;
+    position: relative;
+  }
+  .radar-fundo {
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,79,207,0.10) 0%, rgba(90,79,207,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .titulo-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .radar-icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .radar-icone::before, .radar-icone::after {
+    content: "";
+    position: absolute;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .radar-icone::before { width: 22px; height: 22px; }
+  .radar-icone::after { width: 12px; height: 12px; background: #fff; border: none; }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  header p.subtitulo {
+    color: var(--text-muted);
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .link-arquivo {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .link-arquivo:hover { text-decoration: underline; }
+  .banner-arquivo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin: 16px 0 -4px;
+  }
+  .banner-arquivo a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .banner-arquivo a:hover { text-decoration: underline; }
+  .banner-arquivo .separador { color: var(--border-strong); }
+  .controles {
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .busca svg { flex-shrink: 0; color: var(--text-muted); }
+  .busca input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    width: 100%;
+    background: transparent;
+  }
+  .busca input::placeholder { color: var(--text-muted); }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: #EDEFF6;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { background: #E3E6F1; }
+  .chip .ponto {
+    width: 7px; height: 7px; border-radius: 50%;
+    display: inline-block;
+  }
+  .chip.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .chip.favoritos-chip.ativo {
+    background: var(--favorito);
+    color: #fff;
+  }
+  .contador {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  main { margin-top: 8px; }
+  .lista {
+    display: grid;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--card-cor, var(--accent));
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(27,35,64,0.04), 0 4px 16px rgba(27,35,64,0.03);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover {
+    box-shadow: 0 2px 6px rgba(27,35,64,0.06), 0 8px 24px rgba(27,35,64,0.05);
+  }
+  .card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .selo {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .favorito-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 2px;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+  .favorito-btn:hover { color: var(--favorito); }
+  .favorito-btn.ativo { color: var(--favorito); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card h3 a:hover { color: var(--accent); }
+  .resumo {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+  }
+  .por-que {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border-left: 2px solid var(--card-cor, var(--accent));
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .por-que strong { color: var(--text); }
+  .vazio {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .vazio p { margin: 4px 0; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 23px; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="envelope">
+    <nav class="tabs-site">
+      <span class="tab ativo">🏭 Aplicações de IA por Setor</span>
+      <a class="tab" href="../../index.html">📡 Boletim de IA</a>
+    </nav>
+    <div class="banner-arquivo">📚 Esta é uma edição anterior (23 de novembro de 2026). <a href="index.html">← ver lista de edições</a> <span class="separador">·</span> <a href="../index.html">ver a mais recente →</a></div>
+    <header>
+      <div class="radar-fundo"></div>
+      <div class="titulo-linha">
+        <div class="radar-icone"></div>
+        <h1>Aplicações de IA por Setor</h1>
+      </div>
+      <p class="subtitulo">edição de 23 de novembro de 2026 · 12 notícias captadas · <a class="link-arquivo" href="index.html">ver edições anteriores</a></p>
+
+      <div class="controles">
+        <div class="busca">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="campo-busca" placeholder="Buscar por título, fonte ou assunto...">
+        </div>
+        <div class="filtros" id="filtros"></div>
+      </div>
+
+      <p class="contador" id="contador"></p>
+    </header>
+
+    <main>
+      <div class="lista" id="lista-artigos"></div>
+    </main>
+
+    <footer>
+      gerado automaticamente a partir de fontes públicas · resumido e traduzido com a API da Claude (Anthropic) · favoritos salvos neste navegador
+    </footer>
+  </div>
+
+  <script id="dados-artigos" type="application/json">[{"titulo": "Crime financeiro no comércio exterior: cenário para 2027", "resumo": "O artigo discute como instituições financeiras estão lidando com a crescente complexidade dos crimes financeiros ligados ao comércio internacional. O foco está em novas ameaças, o papel da IA na detecção de fraudes e o conceito de 'confiança portátil' entre instituições.", "por_que_importa": "Empresas de TI que atendem bancos e fintechs devem priorizar soluções de IA para compliance e prevenção a fraudes em transações comerciais transfronteiriças.", "link": "https://www.finextra.com/event-info/651/trade-based-financial-crime-in-2027-exploring-threats-ai-and-portable-trust?utm_medium=rssfinextra&utm_source=finextrafeed", "fonte": "Finextra", "categoria": "Financeiro", "data": "19/01/2027", "cor": "#3B6FD4", "selo_bg": "#E4ECFC", "selo_texto": "#244A99"}, {"titulo": "Pagamentos com IA dão a empresas controle sobre exceções", "resumo": "O artigo discute como bancos podem oferecer experiências de pagamento self-service habilitadas por IA para clientes corporativos. O foco está em dar às empresas mais autonomia para identificar e resolver exceções em transações sem depender de suporte manual do banco.", "por_que_importa": "Bancos e fintechs que automatizarem a resolução de exceções em pagamentos podem reduzir custos operacionais e aumentar a satisfação de clientes corporativos, um diferencial competitivo relevante no setor financeiro.", "link": "https://www.finextra.com/event-info/644/self-service-ai-enabled-payments-putting-corporates-in-control-of-exceptions?utm_medium=rssfinextra&utm_source=finextrafeed", "fonte": "Finextra", "categoria": "Financeiro", "data": "01/12/2026", "cor": "#3B6FD4", "selo_bg": "#E4ECFC", "selo_texto": "#244A99"}, {"titulo": "Amazon compra tecnologia de otimização de IA da Decart por US$ 7,5 bi", "resumo": "A Amazon está adquirindo a tecnologia de otimização em IA e a equipe de pesquisa da Decart em um negócio avaliado em US$ 7,5 bilhões. A aquisição ocorre no momento em que a empresa se prepara para comercializar seus chips Trainium em maior escala.", "por_que_importa": "A compra fortalece a estratégia da Amazon de verticalizar hardware e software de IA, aumentando a pressão competitiva sobre Nvidia e outros fornecedores de infraestrutura de IA.", "link": "https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/", "fonte": "TechCrunch AI", "categoria": "Empresas de Tecnologia", "data": "23/11/2026", "cor": "#5A7CB0", "selo_bg": "#E9EEF7", "selo_texto": "#33456B"}, {"titulo": "Expensify lança recurso de analytics com IA", "resumo": "A Expensify apresentou o Insights, uma nova funcionalidade de analytics baseada em IA que transforma dados de despesas corporativas em descobertas acionáveis. O recurso integra-se à plataforma de gestão de despesas, cartões corporativos e viagens de negócios da empresa.", "por_que_importa": "Mostra a tendência de incorporar IA generativa em ferramentas financeiras de nicho, pressionando concorrentes a oferecer insights automatizados em vez de apenas controle de gastos.", "link": "https://www.finextra.com/pressarticle/111762/expensify-rolls-out-ai-powered-analytics-feature?utm_medium=rssfinextra&utm_source=finextrafeed", "fonte": "Finextra", "categoria": "Financeiro", "data": "23/11/2026", "cor": "#3B6FD4", "selo_bg": "#E4ECFC", "selo_texto": "#244A99"}, {"titulo": "Sierra dobra avaliação para US$ 30 bi em seis meses", "resumo": "A Sierra, startup de experiência do cliente com IA cofundada por Bret Taylor, ex-CEO do Salesforce, captou US$ 1,75 bilhão em rodada Série F. O valuation dobrou em apenas seis meses, impulsionado pela forte demanda por soluções de IA aplicadas a atendimento ao cliente.", "por_que_importa": "O salto de valuation sinaliza que agentes de IA para CX deixaram de ser experimentação e viraram prioridade de investimento, pressionando empresas de software corporativo a acelerar suas próprias ofertas nessa área.", "link": "https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/", "fonte": "TechCrunch AI", "categoria": "Empresas de Tecnologia", "data": "23/11/2026", "cor": "#5A7CB0", "selo_bg": "#E9EEF7", "selo_texto": "#33456B"}, {"titulo": "Xiaomi lança motor que automatiza persianas comuns", "resumo": "A Xiaomi apresentou o Home Curtain Companion Roller Blind Edition, um motor que converte persianas tradicionais de corrente em modelos automatizados, controláveis por app, voz ou horários. O produto será lançado inicialmente na China via financiamento coletivo, com preços a partir de 259 yuans e envios a partir de 7 de dezembro.", "por_que_importa": "Mostra como a Xiaomi aposta em acessórios de baixo custo para expandir seu ecossistema de casa inteligente sem exigir troca de equipamentos existentes, estratégia que pode inspirar players de IoT a baratear a adoção no mercado brasileiro.", "link": "https://canaltech.com.br/produtos/xiaomi-lanca-motor-que-transforma-persianas-comuns-em-inteligentes/", "fonte": "Canaltech", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Cientista-chefe da OpenAI propõe como limitar avanço da IA", "resumo": "O cientista-chefe da OpenAI discute formas de estabelecer limites ao desenvolvimento acelerado de IA, destacando que o primeiro desafio é definir métricas comuns para medir essa velocidade. Sem consenso sobre o que significa 'progresso rápido', fica difícil propor freios eficazes ao setor.", "por_que_importa": "Define regras de medição para o ritmo da IA pode moldar futuras regulamentações e influenciar diretamente a estratégia de desenvolvimento de produtos baseados nessa tecnologia.", "link": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/", "fonte": "TechCrunch AI", "categoria": "Empresas de Tecnologia", "data": "22/11/2026", "cor": "#5A7CB0", "selo_bg": "#E9EEF7", "selo_texto": "#33456B"}, {"titulo": "OpenAI lança dots, agentes autônomos do ChatGPT; veja 8 usos", "resumo": "Os dots são agentes de IA integrados ao ChatGPT capazes de executar tarefas e acompanhar projetos de forma autônoma, operando em computadores na nuvem mesmo sem o usuário ativo. Eles usam a memória do ChatGPT para entender preferências e têm acesso a mais de quatro mil aplicativos via plugins, funcionando em web, desktop, mobile, Slack e Teams. O recurso está disponível para assinantes dos planos Pro, Business Premium e Enterprise.", "por_que_importa": "A chegada de agentes autônomos integrados a ferramentas corporativas como Slack e Teams acelera a automação de fluxos de trabalho, exigindo que empresas repensem integrações e governança de IA em seus produtos.", "link": "https://canaltech.com.br/inteligencia-artificial/como-usar-dots-do-chatgpt/", "fonte": "Canaltech", "categoria": "Brasil", "data": "22/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "One UI 9.5 da Samsung: o que se sabe sobre o lançamento", "resumo": "A One UI 9.5, próxima atualização de interface da Samsung baseada no Android 17, deve trazer mudanças visuais, melhorias em apps nativos e novos recursos de IA. A empresa ainda não confirmou oficialmente data de lançamento, dispositivos compatíveis ou o nome Galaxy S27, então as informações disponíveis vêm de vazamentos e do histórico de atualizações da fabricante.", "por_que_importa": "Acompanhar o cronograma de atualizações de IA da Samsung ajuda a antecipar tendências de UX e recursos inteligentes que podem influenciar o desenvolvimento de apps e integrações no ecossistema Android.", "link": "https://canaltech.com.br/apps/quando-one-ui-95-sera-lancada/", "fonte": "Canaltech", "categoria": "Brasil", "data": "22/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Google integra histórico de IA diretamente na página inicial", "resumo": "O Google está adicionando uma barra lateral na página inicial que reúne conversas recentes de IA, permitindo retomar pesquisas e iniciar novos tópicos. O recurso começa a ser disponibilizado inicialmente na versão para computadores.", "por_que_importa": "A movimentação reforça a estratégia do Google de tornar a IA generativa parte central da experiência de busca, pressionando concorrentes a acelerar integrações semelhantes em seus próprios produtos.", "link": "https://tecnoblog.net/noticias/google-leva-historico-de-ia-a-pagina-inicial/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "20/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Nadella alerta: infraestrutura crítica tem falhas insolúveis", "resumo": "Satya Nadella afirma que sistemas essenciais, como equipamentos de refrigeração, ar-condicionado e transporte conectados à internet, possuem vulnerabilidades que não podem ser simplesmente corrigidas. Ele destaca ainda que a IA está acelerando a velocidade com que essas falhas são descobertas por atacantes.", "por_que_importa": "Empresas que desenvolvem ou integram IoT e sistemas conectados precisam reavaliar urgentemente suas estratégias de segurança, já que a automação via IA reduz o tempo de reação diante de brechas estruturais.", "link": "https://tecnoblog.net/noticias/nadella-diz-que-sistemas-essenciais-tem-falhas-que-nao-podem-ser-corrigidas/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "20/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Google lança Gemini 4 Neon para tarefas complexas", "resumo": "O Google substituiu o Gemini 4 Argon pelo novo Gemini 4 Neon, um modelo voltado para tarefas mais complexas de IA. A novidade já está disponível exclusivamente para assinantes dos planos pagos AI Pro e Ultra do Google.", "por_que_importa": "A evolução rápida dos modelos Gemini e sua vinculação a planos premium reforça a estratégia do Google de monetizar IA avançada, pressionando concorrentes a acelerar seus próprios lançamentos.", "link": "https://tecnoblog.net/noticias/google-lanca-gemini-4-neon-nova-ia-para-tarefas-complexas/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "19/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}]</script>
+  <script>
+    const artigos = JSON.parse(document.getElementById('dados-artigos').textContent);
+    const categorias = [{"nome": "Financeiro", "cor": "#3B6FD4"}, {"nome": "Empresas de Tecnologia", "cor": "#5A7CB0"}, {"nome": "Brasil", "cor": "#B0805A"}];
+    const CHAVE_FAVORITOS = 'ai-digest-favoritos-aplicaçõesdeiaporsetor';
+
+    let favoritos = new Set(JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) || '[]'));
+    let categoriaAtiva = 'todas';
+    let somenteFavoritos = false;
+    let termoBusca = '';
+
+    function salvarFavoritos() {
+      localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify([...favoritos]));
+    }
+
+    function escaparHtml(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto || '';
+      return div.innerHTML;
+    }
+
+    function normalizar(texto) {
+      return (texto || '').toLowerCase();
+    }
+
+    function artigosFiltrados() {
+      return artigos.filter(a => {
+        if (somenteFavoritos && !favoritos.has(a.link)) return false;
+        if (categoriaAtiva !== 'todas' && a.categoria !== categoriaAtiva) return false;
+        if (termoBusca) {
+          const texto = normalizar(a.titulo + ' ' + a.resumo + ' ' + a.fonte);
+          if (!texto.includes(normalizar(termoBusca))) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizarFiltros() {
+      const container = document.getElementById('filtros');
+      let html = '<span class="chip todas-chip" data-cat="todas">todas</span>';
+      categorias.forEach(cat => {
+        html += `<span class="chip" data-cat="${escaparHtml(cat.nome)}"><span class="ponto" style="background:${cat.cor}"></span>${escaparHtml(cat.nome)}</span>`;
+      });
+      html += '<span class="chip favoritos-chip" data-cat="__favoritos__">&#9733; favoritos</span>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.cat;
+          if (cat === '__favoritos__') {
+            somenteFavoritos = !somenteFavoritos;
+          } else {
+            categoriaAtiva = cat;
+          }
+          atualizarEstadoChips();
+          renderizarLista();
+        });
+      });
+      atualizarEstadoChips();
+    }
+
+    function atualizarEstadoChips() {
+      document.querySelectorAll('.chip').forEach(chip => {
+        const cat = chip.dataset.cat;
+        if (cat === '__favoritos__') {
+          chip.classList.toggle('ativo', somenteFavoritos);
+        } else {
+          chip.classList.toggle('ativo', cat === categoriaAtiva);
+        }
+      });
+    }
+
+    function cardHtml(a) {
+      const ehFavorito = favoritos.has(a.link);
+      const porQue = a.por_que_importa
+        ? `<p class="por-que"><strong>Por que importa:</strong> ${escaparHtml(a.por_que_importa)}</p>`
+        : '';
+      return `
+      <article class="card" style="--card-cor:${a.cor}">
+        <div class="card-topo">
+          <div class="card-meta">
+            <span class="selo" style="background:${a.selo_bg};color:${a.selo_texto}">${escaparHtml(a.categoria)}</span>
+            <span>${escaparHtml(a.fonte)}</span>
+            ${a.data ? `<span>${a.data}</span>` : ''}
+          </div>
+          <button class="favorito-btn ${ehFavorito ? 'ativo' : ''}" data-link="${escaparHtml(a.link)}" aria-label="Favoritar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="${ehFavorito ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+        <h3>${a.link && a.link.startsWith('http') ? `<a href="${escaparHtml(a.link)}" target="_blank" rel="noopener">${escaparHtml(a.titulo)}</a>` : escaparHtml(a.titulo)}</h3>
+        <p class="resumo">${escaparHtml(a.resumo)}</p>
+        ${porQue}
+      </article>
+      `;
+    }
+
+    function renderizarLista() {
+      const lista = artigosFiltrados();
+      const container = document.getElementById('lista-artigos');
+      const contador = document.getElementById('contador');
+
+      contador.textContent = lista.length + (lista.length === 1 ? ' notícia exibida' : ' notícias exibidas');
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="vazio">
+            <p><strong>Nenhum sinal encontrado com esses filtros.</strong></p>
+            <p>Tente limpar a busca ou escolher outra categoria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(cardHtml).join('');
+
+      container.querySelectorAll('.favorito-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const link = btn.dataset.link;
+          if (favoritos.has(link)) {
+            favoritos.delete(link);
+          } else {
+            favoritos.add(link);
+          }
+          salvarFavoritos();
+          renderizarLista();
+        });
+      });
+    }
+
+    document.getElementById('campo-busca').addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      renderizarLista();
+    });
+
+    renderizarFiltros();
+    renderizarLista();
+  </script>
+</body>
+</html>

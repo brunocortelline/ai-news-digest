@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim de IA — 23 de novembro de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6FB;
+    --card-bg: #FFFFFF;
+    --text: #1B2340;
+    --text-secondary: #4B5470;
+    --text-muted: #848DA6;
+    --border: #E1E5F0;
+    --border-strong: #C9CFE0;
+    --accent: #5A4FCF;
+    --accent-bg: #EDEAFB;
+    --favorito: #E08D2D;
+    --favorito-bg: #FDEEDC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .envelope {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .tabs-site {
+    display: flex;
+    gap: 8px;
+    padding: 20px 0 0;
+  }
+  .tabs-site .tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: #EDEFF6;
+  }
+  .tabs-site .tab.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .tabs-site a.tab:hover { background: #E3E6F1; }
+  header {
+    padding: 28px 0 28px;
+    position: relative;
+  }
+  .radar-fundo {
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,79,207,0.10) 0%, rgba(90,79,207,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .titulo-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .radar-icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .radar-icone::before, .radar-icone::after {
+    content: "";
+    position: absolute;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .radar-icone::before { width: 22px; height: 22px; }
+  .radar-icone::after { width: 12px; height: 12px; background: #fff; border: none; }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  header p.subtitulo {
+    color: var(--text-muted);
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .link-arquivo {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .link-arquivo:hover { text-decoration: underline; }
+  .banner-arquivo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin: 16px 0 -4px;
+  }
+  .banner-arquivo a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .banner-arquivo a:hover { text-decoration: underline; }
+  .banner-arquivo .separador { color: var(--border-strong); }
+  .controles {
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .busca svg { flex-shrink: 0; color: var(--text-muted); }
+  .busca input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    width: 100%;
+    background: transparent;
+  }
+  .busca input::placeholder { color: var(--text-muted); }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: #EDEFF6;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { background: #E3E6F1; }
+  .chip .ponto {
+    width: 7px; height: 7px; border-radius: 50%;
+    display: inline-block;
+  }
+  .chip.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .chip.favoritos-chip.ativo {
+    background: var(--favorito);
+    color: #fff;
+  }
+  .contador {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  main { margin-top: 8px; }
+  .lista {
+    display: grid;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--card-cor, var(--accent));
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(27,35,64,0.04), 0 4px 16px rgba(27,35,64,0.03);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover {
+    box-shadow: 0 2px 6px rgba(27,35,64,0.06), 0 8px 24px rgba(27,35,64,0.05);
+  }
+  .card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .selo {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .favorito-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 2px;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+  .favorito-btn:hover { color: var(--favorito); }
+  .favorito-btn.ativo { color: var(--favorito); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card h3 a:hover { color: var(--accent); }
+  .resumo {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+  }
+  .por-que {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border-left: 2px solid var(--card-cor, var(--accent));
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .por-que strong { color: var(--text); }
+  .vazio {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .vazio p { margin: 4px 0; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 23px; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="envelope">
+    <nav class="tabs-site">
+      <span class="tab ativo">📡 Boletim de IA</span>
+      <a class="tab" href="../produtos/index.html">🏭 Aplicações de IA por Setor</a>
+    </nav>
+    <div class="banner-arquivo">📚 Esta é uma edição anterior (23 de novembro de 2026). <a href="index.html">← ver lista de edições</a> <span class="separador">·</span> <a href="../index.html">ver a mais recente →</a></div>
+    <header>
+      <div class="radar-fundo"></div>
+      <div class="titulo-linha">
+        <div class="radar-icone"></div>
+        <h1>Boletim de IA</h1>
+      </div>
+      <p class="subtitulo">edição de 23 de novembro de 2026 · 21 notícias captadas · <a class="link-arquivo" href="index.html">ver edições anteriores</a></p>
+
+      <div class="controles">
+        <div class="busca">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="campo-busca" placeholder="Buscar por título, fonte ou assunto...">
+        </div>
+        <div class="filtros" id="filtros"></div>
+      </div>
+
+      <p class="contador" id="contador"></p>
+    </header>
+
+    <main>
+      <div class="lista" id="lista-artigos"></div>
+    </main>
+
+    <footer>
+      gerado automaticamente a partir de fontes públicas · resumido e traduzido com a API da Claude (Anthropic) · favoritos salvos neste navegador
+    </footer>
+  </div>
+
+  <script id="dados-artigos" type="application/json">[{"titulo": "Anthropic lança Claude Ship para revisar e aprovar código via IA", "resumo": "A Anthropic apresentou o Claude Ship, uma ferramenta que permite a agentes de IA revisar, corrigir e aprovar mudanças de código de forma autônoma. A novidade busca reduzir gargalos causados pelo volume crescente de código gerado por IA, automatizando aprovações rotineiras que antes dependiam de desenvolvedores humanos.", "por_que_importa": "Automatizar revisões de código pode acelerar ciclos de desenvolvimento, mas exige repensar governança e controle de qualidade em equipes que adotam IA generativa em produção.", "link": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/", "fonte": "TechCrunch AI", "categoria": "Mercado & Negócios", "data": "23/11/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Supertake capta US$ 20 mi para transformar previsões em portfólios via IA", "resumo": "A startup Supertake levantou US$ 20 milhões para desenvolver agentes de IA que convertem previsões de mercado dos usuários em carteiras de ações automatizadas. A proposta é permitir que investidores apostem em suas teses de mercado sem precisar escolher ativos individualmente.", "por_que_importa": "Mostra o avanço de agentes de IA como camada de decisão em serviços financeiros, abrindo caminho para produtos que democratizam investimentos baseados em convicção em vez de análise técnica manual.", "link": "https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/", "fonte": "TechCrunch AI", "categoria": "Mercado & Negócios", "data": "23/11/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Data centers de IA complicam ainda mais negociações climáticas da ONU", "resumo": "A COP31, realizada em Antalya, na Turquia, terminou de forma conturbada e insatisfatória, com delegados enfrentando o dilema de eletrificar a economia global justamente quando o consumo energético dos data centers de IA dispara. O crescimento acelerado da demanda por energia para IA tensionou ainda mais as discussões sobre transição para energia limpa.", "por_que_importa": "Empresas de tecnologia que dependem de infraestrutura de IA devem se preparar para pressões regulatórias e de sustentabilidade crescentes sobre consumo energético, impactando custos e estratégias de expansão de data centers.", "link": "https://www.theverge.com/science/1040497/ai-data-centers-electricity-un-climate-summit", "fonte": "The Verge - AI", "categoria": "Mercado & Negócios", "data": "23/11/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Claude agora revisa e corrige pull requests sozinho", "resumo": "A Anthropic lançou o Claude Ship, novo recurso que permite ao Claude revisar, corrigir e aprovar pull requests de forma autônoma. A funcionalidade expande o antigo Code Review, dando à IA mais autonomia no ciclo de desenvolvimento de software.", "por_que_importa": "Automatizar revisão e correção de código pode acelerar entregas e reduzir custos de QA, mas exige repensar processos de governança e confiança em times de engenharia.", "link": "https://www.theverge.com/ai-artificial-intelligence/1040134/anthropic-claude-ship-ai-pull-requests", "fonte": "The Verge - AI", "categoria": "Mercado & Negócios", "data": "23/11/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Como Jensen Huang voltou a ser CEO da Nvidia", "resumo": "Jensen Huang chegou a renunciar ao cargo de CEO da Nvidia em 12 de novembro, após escrutínio público sobre supostos casos extraconjugais, admitindo ter sido infiel à esposa. Pouco depois, no entanto, ele retornou ao posto de CEO da empresa que cofundou há três décadas.", "por_que_importa": "A instabilidade na liderança de uma das empresas mais estratégicas para a cadeia de IA (chips e infraestrutura) pode gerar incerteza em parcerias, investimentos e roadmap tecnológico para quem depende da Nvidia.", "link": "https://www.theverge.com/tech/1040428/nvidia-jensen-huang-ceo-return", "fonte": "The Verge - AI", "categoria": "Mercado & Negócios", "data": "23/11/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Galaxy S26 FE tem desconto de R$ 2.300 na Black Friday", "resumo": "O Galaxy S26 FE, com 128 GB, tela AMOLED, câmera de 50 MP e recursos de Galaxy AI, está com preço reduzido na Amazon para pagamentos via Pix durante a semana da Black Friday. A promoção torna o aparelho com inteligência artificial embarcada mais acessível ao consumidor brasileiro.", "por_que_importa": "Mostra como a Samsung usa IA como diferencial de venda mesmo em smartphones intermediários, pressionando concorrentes a acelerar recursos de IA em faixas de preço mais baixas.", "link": "https://tecnoblog.net/achados/galaxy-s26-fe-chega-a-r-2-300-off-na-semana-da-black-friday/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Busca com IA do Google agora acessa Drive e Wallet", "resumo": "O Google expandiu o recurso Personal Intelligence no AI Mode da Busca, permitindo que ele acesse dados do Drive, Wallet e do app Gemini. Com isso, as respostas da IA passam a ser personalizadas com base em informações já armazenadas no ecossistema do usuário.", "por_que_importa": "Mostra como a integração profunda entre dados pessoais e IA pode se tornar diferencial competitivo, reforçando a vantagem de ecossistemas fechados sobre concorrentes que não têm acesso a esse volume de dados do usuário.", "link": "https://techcrunch.com/2026/11/23/google-searchs-ai-mode-can-now-tap-into-drive-and-wallet-for-more-personalized-responses/", "fonte": "TechCrunch AI", "categoria": "Mercado & Negócios", "data": "23/11/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Filósofo renomado questiona argumento da Anthropic sobre consciência em IA", "resumo": "A Anthropic listou a possível consciência ou senciência de seus modelos de IA como fator de risco antes de sua abertura de capital. Um filósofo de destaque contestou publicamente essa tese, argumentando que não há base sólida para tratar seus sistemas como potencialmente conscientes.", "por_que_importa": "O debate sobre senciência de IA pode influenciar regulação, percepção pública e estratégias de comunicação de empresas que desenvolvem modelos avançados.", "link": "https://www.technologyreview.com/2026/11/23/1149569/a-legendary-philosopher-isnt-buying-anthropics-consciousness-argument/", "fonte": "MIT Technology Review - AI", "categoria": "Pesquisa & Tendências", "data": "23/11/2026", "cor": "#7F77DD", "selo_bg": "#EDEAFB", "selo_texto": "#3C3489"}, {"titulo": "Galaxy S26 Ultra tem quase 50% de desconto na Black Week", "resumo": "O Galaxy S26 Ultra (512 GB) está com preço reduzido em quase metade na Amazon durante a Black Week 2026, com cupom especial e pagamento via Pix. O modelo conta com tela de privacidade, chipset premium e recursos de Galaxy AI.", "por_que_importa": "Promoções agressivas em flagships com IA embarcada pressionam concorrentes a repensar estratégias de precificação e diferenciação por software durante datas sazonais de venda.", "link": "https://tecnoblog.net/achados/galaxy-s26-ultra-512-gb-cai-quase-para-metade-do-preco-na-black-week-2026/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Samsung testa IA que cria vídeos curtos a partir de fotos da galeria", "resumo": "A One UI 9.5 está testando o recurso 'Shorts', que usa o Galaxy AI para transformar fotos e vídeos da galeria em clipes curtos automaticamente ou via comandos de texto. A ferramenta funcionará dentro do app Galeria e permitirá personalizar o resultado com fontes e músicas, mas só deve chegar oficialmente em 2027, junto com o Galaxy S27.", "por_que_importa": "Mostra como fabricantes de hardware estão investindo em IA generativa embarcada para criar conteúdo automaticamente, elevando a régua de experiência do usuário e pressionando concorrentes a acelerar recursos similares em edição multimídia nativa.", "link": "https://canaltech.com.br/software/one-ui-95-pode-transformar-suas-fotos-em-videos-curtos-mas-tem-um-porem/", "fonte": "Canaltech", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Série de panes em Microsoft, Apple e FBI levanta suspeita de ciberataque nos EUA", "resumo": "Nas últimas semanas, EUA enfrentaram apagões em sequência: Microsoft, Apple, controle de tráfego aéreo e até o FBI tiveram falhas em seus sistemas. Empresas atribuem os problemas a sobrecargas e falhas de infraestrutura, mas a proximidade dos incidentes alimenta teorias sobre um possível ataque cibernético coordenado, ainda sem confirmação oficial.", "por_que_importa": "A fragilidade simultânea de gigantes de tecnologia expõe riscos sistêmicos de dependência de poucos provedores de nuvem, reforçando a urgência de planos de contingência e diversificação de infraestrutura crítica.", "link": "https://canaltech.com.br/seguranca/onda-de-panes-em-microsoft-apple-voos-e-fbi-gera-teorias-de-ciberataque-nos-eua/", "fonte": "Canaltech", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Samsung testa detecção de golpes com IA em chamadas de apps", "resumo": "A Samsung está desenvolvendo uma ferramenta para identificar golpes e vozes manipuladas por inteligência artificial em chamadas feitas por WhatsApp, Telegram e outros aplicativos. O recurso foi encontrado em códigos da One UI 9.5 e funcionaria de forma independente do aplicativo de telefone nativo da marca. A novidade ainda não foi anunciada oficialmente e não tem data de lançamento.", "por_que_importa": "Mostra como fabricantes de hardware estão incorporando IA de segurança diretamente no sistema operacional, pressionando apps de mensagens a reforçar suas próprias camadas de proteção contra fraudes por voz sintética.", "link": "https://canaltech.com.br/software/samsung-prepara-recurso-contra-golpes-e-voz-de-ia-em-ligacoes-no-whatsapp-e-telegram/", "fonte": "Canaltech", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Canva permite desativar ferramentas de IA na plataforma", "resumo": "O Canva lançou novos controles que permitem aos usuários ocultar recursos generativos de IA e filtrar conteúdos criados por IA na biblioteca de imagens. A mudança atende usuários que preferem trabalhar apenas com conteúdo humano ou evitar sugestões automatizadas.", "por_que_importa": "Mostra uma demanda crescente por opt-out de IA em ferramentas criativas, sinalizando que oferecer controle granular sobre recursos de IA pode ser diferencial competitivo em produtos SaaS.", "link": "https://tecnoblog.net/noticias/nao-quer-ia-canva-ganha-botao-para-isso/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "23/11/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "IA conectada para equipes jurídicas internas ganha debate", "resumo": "A OpenAI reuniu especialistas da LECG e da Cooley para discutir como a IA pode ajudar departamentos jurídicos internos a integrar contexto de negócios, criar fluxos de trabalho reutilizáveis e extrair mais valor da colaboração com escritórios externos. O painel explora casos práticos de aplicação de IA no dia a dia jurídico corporativo.", "por_que_importa": "Mostra como a IA pode reduzir custos e acelerar processos jurídicos corporativos, abrindo espaço para produtos de automação voltados a departamentos legais.", "link": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal", "fonte": "OpenAI News", "categoria": "Labs & Modelos", "data": "23/11/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Perplexidade: uma métrica para medir inteligência em IA", "resumo": "O artigo discute como a métrica de 'perplexidade' é usada para avaliar o progresso de modelos de IA, medindo sua capacidade de prever texto com precisão. A proposta é que essa métrica possa servir como uma linguagem comum para desenvolvedores avaliarem novas capacidades emergentes dos modelos.", "por_que_importa": "Padronizar métricas de avaliação ajuda equipes de produto a comparar modelos de forma mais objetiva, otimizando decisões de adoção e investimento em IA.", "link": "https://openai.com/index/perplexity-and-intelligence", "fonte": "OpenAI News", "categoria": "Labs & Modelos", "data": "22/11/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Gráfico mais mal interpretado da IA ganha atualização importante", "resumo": "A organização METR atualizou seu estudo sobre o 'horizonte de tempo' das capacidades de IA, mostrando que o avanço em algumas tarefas continua em trajetória exponencial. No entanto, os modelos ainda apresentam desempenho inferior em tarefas que exigem julgamento humano, comparado ao bom desempenho em codificação.", "por_que_importa": "Entender essa diferença ajuda empresas a calibrar expectativas sobre onde a IA já pode substituir processos e onde ainda exige supervisão humana próxima.", "link": "https://www.technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update/", "fonte": "MIT Technology Review - AI", "categoria": "Pesquisa & Tendências", "data": "20/11/2026", "cor": "#7F77DD", "selo_bg": "#EDEAFB", "selo_texto": "#3C3489"}, {"titulo": "IA pode ajudar cientistas a identificar fármacos promissores?", "resumo": "Um novo benchmark chamado MedChemBench avalia a capacidade de modelos de IA de interpretar estruturas moleculares, raciocinar a partir de evidências experimentais e selecionar compostos nas fases iniciais de descoberta de medicamentos. A iniciativa busca medir o quanto esses modelos podem apoiar decisões científicas complexas em química medicinal.", "por_que_importa": "Benchmarks como esse podem acelerar a adoção de IA em P&D farmacêutico, abrindo espaço para produtos de IA aplicada que reduzam custos e tempo no desenvolvimento de novos medicamentos.", "link": "https://openai.com/index/introducing-medchembench", "fonte": "OpenAI News", "categoria": "Labs & Modelos", "data": "20/11/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Google lança busca de ferramentas na API do Gemini", "resumo": "O Google anunciou um novo recurso de Tool Retrieval na API do Gemini, permitindo que o modelo identifique e selecione automaticamente as ferramentas mais relevantes para uma tarefa específica. Isso facilita a construção de agentes que lidam com múltiplas integrações sem precisar listar manualmente todas as opções disponíveis.", "por_que_importa": "Simplifica o desenvolvimento de agentes de IA com muitas integrações, reduzindo complexidade técnica e acelerando a criação de produtos baseados em automação inteligente.", "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/", "fonte": "Google AI Blog", "categoria": "Labs & Modelos", "data": "19/11/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Walter Isaacson debate criatividade e curiosidade na era da IA", "resumo": "O biógrafo Walter Isaacson participou de um episódio do Google para discutir como grandes inovadores da história podem inspirar criatividade e julgamento humano frente ao avanço da IA. A conversa explora paralelos entre inventores do passado e os desafios atuais de inovação.", "por_que_importa": "Reforça que habilidades humanas como curiosidade e pensamento crítico continuam sendo diferenciais estratégicos mesmo com a automação crescente via IA.", "link": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/", "fonte": "Google AI Blog", "categoria": "Labs & Modelos", "data": "19/11/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Google expande app Gemini para celulares Android com menos memória", "resumo": "O aplicativo Gemini, assistente de IA do Google, agora é compatível com dispositivos Android de menor capacidade de memória. Usuários desses aparelhos poderão acessar recursos como o Gemini Live e a criação personalizada de imagens diretamente pelo app.", "por_que_importa": "Amplia o alcance da IA generativa do Google para mercados emergentes e usuários com smartphones mais acessíveis, fortalecendo a disputa por adoção em massa frente a concorrentes como a OpenAI.", "link": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/", "fonte": "Google AI Blog", "categoria": "Labs & Modelos", "data": "18/11/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Índice de hype em IA: a tecnologia está em toda parte", "resumo": "A MIT Technology Review traz sua lista recorrente sobre a onipresença da IA no cotidiano, desde os AI Overviews do Google, que custam bilhões em receita de anúncios, até robôs humanoides sendo usados em tarefas domésticas. O texto ironiza como a IA é empurrada para quase todos os aspectos da vida moderna, mesmo sem comprovação clara de valor.", "por_que_importa": "Serve de alerta para empresas sobre o risco de adotar IA por pressão de mercado em vez de necessidade real, o que pode gerar custos altos sem retorno proporcional.", "link": "https://www.technologyreview.com/2026/11/18/1148650/ai-hype-index-ai-is-everywhere/", "fonte": "MIT Technology Review - AI", "categoria": "Pesquisa & Tendências", "data": "18/11/2026", "cor": "#7F77DD", "selo_bg": "#EDEAFB", "selo_texto": "#3C3489"}]</script>
+  <script>
+    const artigos = JSON.parse(document.getElementById('dados-artigos').textContent);
+    const categorias = [{"nome": "Mercado & Negócios", "cor": "#1D9E75"}, {"nome": "Brasil", "cor": "#B0805A"}, {"nome": "Pesquisa & Tendências", "cor": "#7F77DD"}, {"nome": "Labs & Modelos", "cor": "#E08D2D"}];
+    const CHAVE_FAVORITOS = 'ai-digest-favoritos-boletimdeia';
+
+    let favoritos = new Set(JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) || '[]'));
+    let categoriaAtiva = 'todas';
+    let somenteFavoritos = false;
+    let termoBusca = '';
+
+    function salvarFavoritos() {
+      localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify([...favoritos]));
+    }
+
+    function escaparHtml(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto || '';
+      return div.innerHTML;
+    }
+
+    function normalizar(texto) {
+      return (texto || '').toLowerCase();
+    }
+
+    function artigosFiltrados() {
+      return artigos.filter(a => {
+        if (somenteFavoritos && !favoritos.has(a.link)) return false;
+        if (categoriaAtiva !== 'todas' && a.categoria !== categoriaAtiva) return false;
+        if (termoBusca) {
+          const texto = normalizar(a.titulo + ' ' + a.resumo + ' ' + a.fonte);
+          if (!texto.includes(normalizar(termoBusca))) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizarFiltros() {
+      const container = document.getElementById('filtros');
+      let html = '<span class="chip todas-chip" data-cat="todas">todas</span>';
+      categorias.forEach(cat => {
+        html += `<span class="chip" data-cat="${escaparHtml(cat.nome)}"><span class="ponto" style="background:${cat.cor}"></span>${escaparHtml(cat.nome)}</span>`;
+      });
+      html += '<span class="chip favoritos-chip" data-cat="__favoritos__">&#9733; favoritos</span>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.cat;
+          if (cat === '__favoritos__') {
+            somenteFavoritos = !somenteFavoritos;
+          } else {
+            categoriaAtiva = cat;
+          }
+          atualizarEstadoChips();
+          renderizarLista();
+        });
+      });
+      atualizarEstadoChips();
+    }
+
+    function atualizarEstadoChips() {
+      document.querySelectorAll('.chip').forEach(chip => {
+        const cat = chip.dataset.cat;
+        if (cat === '__favoritos__') {
+          chip.classList.toggle('ativo', somenteFavoritos);
+        } else {
+          chip.classList.toggle('ativo', cat === categoriaAtiva);
+        }
+      });
+    }
+
+    function cardHtml(a) {
+      const ehFavorito = favoritos.has(a.link);
+      const porQue = a.por_que_importa
+        ? `<p class="por-que"><strong>Por que importa:</strong> ${escaparHtml(a.por_que_importa)}</p>`
+        : '';
+      return `
+      <article class="card" style="--card-cor:${a.cor}">
+        <div class="card-topo">
+          <div class="card-meta">
+            <span class="selo" style="background:${a.selo_bg};color:${a.selo_texto}">${escaparHtml(a.categoria)}</span>
+            <span>${escaparHtml(a.fonte)}</span>
+            ${a.data ? `<span>${a.data}</span>` : ''}
+          </div>
+          <button class="favorito-btn ${ehFavorito ? 'ativo' : ''}" data-link="${escaparHtml(a.link)}" aria-label="Favoritar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="${ehFavorito ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+        <h3>${a.link && a.link.startsWith('http') ? `<a href="${escaparHtml(a.link)}" target="_blank" rel="noopener">${escaparHtml(a.titulo)}</a>` : escaparHtml(a.titulo)}</h3>
+        <p class="resumo">${escaparHtml(a.resumo)}</p>
+        ${porQue}
+      </article>
+      `;
+    }
+
+    function renderizarLista() {
+      const lista = artigosFiltrados();
+      const container = document.getElementById('lista-artigos');
+      const contador = document.getElementById('contador');
+
+      contador.textContent = lista.length + (lista.length === 1 ? ' notícia exibida' : ' notícias exibidas');
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="vazio">
+            <p><strong>Nenhum sinal encontrado com esses filtros.</strong></p>
+            <p>Tente limpar a busca ou escolher outra categoria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(cardHtml).join('');
+
+      container.querySelectorAll('.favorito-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const link = btn.dataset.link;
+          if (favoritos.has(link)) {
+            favoritos.delete(link);
+          } else {
+            favoritos.add(link);
+          }
+          salvarFavoritos();
+          renderizarLista();
+        });
+      });
+    }
+
+    document.getElementById('campo-busca').addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      renderizarLista();
+    });
+
+    renderizarFiltros();
+    renderizarLista();
+  </script>
+</body>
+</html>
