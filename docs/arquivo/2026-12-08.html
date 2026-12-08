@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim de IA — 8 de dezembro de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6FB;
+    --card-bg: #FFFFFF;
+    --text: #1B2340;
+    --text-secondary: #4B5470;
+    --text-muted: #848DA6;
+    --border: #E1E5F0;
+    --border-strong: #C9CFE0;
+    --accent: #5A4FCF;
+    --accent-bg: #EDEAFB;
+    --favorito: #E08D2D;
+    --favorito-bg: #FDEEDC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .envelope {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .tabs-site {
+    display: flex;
+    gap: 8px;
+    padding: 20px 0 0;
+  }
+  .tabs-site .tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: #EDEFF6;
+  }
+  .tabs-site .tab.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .tabs-site a.tab:hover { background: #E3E6F1; }
+  header {
+    padding: 28px 0 28px;
+    position: relative;
+  }
+  .radar-fundo {
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,79,207,0.10) 0%, rgba(90,79,207,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .titulo-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .radar-icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .radar-icone::before, .radar-icone::after {
+    content: "";
+    position: absolute;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .radar-icone::before { width: 22px; height: 22px; }
+  .radar-icone::after { width: 12px; height: 12px; background: #fff; border: none; }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  header p.subtitulo {
+    color: var(--text-muted);
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .link-arquivo {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .link-arquivo:hover { text-decoration: underline; }
+  .banner-arquivo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin: 16px 0 -4px;
+  }
+  .banner-arquivo a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .banner-arquivo a:hover { text-decoration: underline; }
+  .banner-arquivo .separador { color: var(--border-strong); }
+  .controles {
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .busca svg { flex-shrink: 0; color: var(--text-muted); }
+  .busca input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    width: 100%;
+    background: transparent;
+  }
+  .busca input::placeholder { color: var(--text-muted); }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: #EDEFF6;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { background: #E3E6F1; }
+  .chip .ponto {
+    width: 7px; height: 7px; border-radius: 50%;
+    display: inline-block;
+  }
+  .chip.ativo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .chip.favoritos-chip.ativo {
+    background: var(--favorito);
+    color: #fff;
+  }
+  .contador {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  main { margin-top: 8px; }
+  .lista {
+    display: grid;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--card-cor, var(--accent));
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(27,35,64,0.04), 0 4px 16px rgba(27,35,64,0.03);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover {
+    box-shadow: 0 2px 6px rgba(27,35,64,0.06), 0 8px 24px rgba(27,35,64,0.05);
+  }
+  .card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .selo {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .favorito-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 2px;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+  .favorito-btn:hover { color: var(--favorito); }
+  .favorito-btn.ativo { color: var(--favorito); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card h3 a:hover { color: var(--accent); }
+  .resumo {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    font-size: 14.5px;
+  }
+  .por-que {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border-left: 2px solid var(--card-cor, var(--accent));
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .por-que strong { color: var(--text); }
+  .vazio {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .vazio p { margin: 4px 0; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 23px; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="envelope">
+    <nav class="tabs-site">
+      <span class="tab ativo">📡 Boletim de IA</span>
+      <a class="tab" href="../produtos/index.html">🏭 Aplicações de IA por Setor</a>
+    </nav>
+    <div class="banner-arquivo">📚 Esta é uma edição anterior (8 de dezembro de 2026). <a href="index.html">← ver lista de edições</a> <span class="separador">·</span> <a href="../index.html">ver a mais recente →</a></div>
+    <header>
+      <div class="radar-fundo"></div>
+      <div class="titulo-linha">
+        <div class="radar-icone"></div>
+        <h1>Boletim de IA</h1>
+      </div>
+      <p class="subtitulo">edição de 8 de dezembro de 2026 · 24 notícias captadas · <a class="link-arquivo" href="index.html">ver edições anteriores</a></p>
+
+      <div class="controles">
+        <div class="busca">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="campo-busca" placeholder="Buscar por título, fonte ou assunto...">
+        </div>
+        <div class="filtros" id="filtros"></div>
+      </div>
+
+      <p class="contador" id="contador"></p>
+    </header>
+
+    <main>
+      <div class="lista" id="lista-artigos"></div>
+    </main>
+
+    <footer>
+      gerado automaticamente a partir de fontes públicas · resumido e traduzido com a API da Claude (Anthropic) · favoritos salvos neste navegador
+    </footer>
+  </div>
+
+  <script id="dados-artigos" type="application/json">[{"titulo": "Instinct e DoorDash se unem para entregas via agentes de IA", "resumo": "A Instinct fechou parceria com a DoorDash para permitir que agentes de IA façam pedidos de comida de forma autônoma. A iniciativa promete levar a automação de delivery a um novo patamar, eliminando a necessidade de interação manual do usuário.", "por_que_importa": "Sinaliza a chegada do comércio orientado por agentes de IA, exigindo que plataformas de marketplace e pagamento se preparem para transações iniciadas por máquinas, não apenas por humanos.", "link": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/", "fonte": "TechCrunch AI", "categoria": "Mercado & Negócios", "data": "07/12/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Acordo secreto da Nvidia com Pequim ajudou IA chinesa avançar", "resumo": "Segundo a DeepSeek, um acordo confidencial entre a Nvidia e o governo chinês permitiu o acesso a tecnologia usada para treinar um LLM de ponta em 2024. A revelação sugere que restrições de exportação dos EUA podem ter sido contornadas por meio de negociações diretas com reguladores chineses.", "por_que_importa": "Expõe fragilidades nas políticas de controle de exportação de chips e pode acelerar revisões regulatórias que afetam fornecedores e clientes de infraestrutura de IA globalmente.", "link": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/", "fonte": "TechCrunch AI", "categoria": "Mercado & Negócios", "data": "07/12/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Nova fonte tipográfica dificulta leitura de textos por IA", "resumo": "A fonte Sans AI substitui caracteres por códigos ocultos que mantêm a aparência normal do texto para humanos, mas confundem sistemas de leitura automatizada. O projeto, criado por uma universidade australiana, busca dificultar a raspagem de conteúdo por modelos de IA.", "por_que_importa": "Ferramentas como essa podem se tornar uma camada de proteção de conteúdo contra scraping não autorizado, impactando estratégias de propriedade intelectual e licenciamento de dados para treinamento de IA.", "link": "https://tecnoblog.net/noticias/universidade-australiana-lanca-fonte-para-dificultar-raspagem-de-textos-por-ia/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "07/12/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Susto da IA com criptografia revela falha de comunicação persistente", "resumo": "Um suposto avanço de IA em quebrar criptografia gerou alarde generalizado antes de ser esclarecido. O episódio expôs como a comunicação entre pesquisadores, empresas e imprensa sobre riscos de IA ainda é falha e propensa a exageros.", "por_que_importa": "Empresas de tecnologia precisam melhorar a comunicação técnica sobre riscos de IA para evitar pânico infundado que pode afetar decisões de segurança e investimento.", "link": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/", "fonte": "MIT Technology Review - AI", "categoria": "Pesquisa & Tendências", "data": "07/12/2026", "cor": "#7F77DD", "selo_bg": "#EDEAFB", "selo_texto": "#3C3489"}, {"titulo": "Google e Kaggle lançam curso intensivo de avaliação de IA", "resumo": "Google e Kaggle anunciaram um novo programa intensivo focado em avaliação de modelos de inteligência artificial, voltado a desenvolvedores e profissionais da área. A iniciativa busca ensinar práticas e métricas para medir desempenho, confiabilidade e qualidade de sistemas de IA.", "por_que_importa": "Capacitar equipes em avaliação rigorosa de IA é essencial para reduzir riscos e acelerar a adoção responsável de modelos em produtos reais.", "link": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/", "fonte": "Google AI Blog", "categoria": "Labs & Modelos", "data": "07/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Apple estuda criar loja de aplicativos para agentes de IA", "resumo": "A Apple estaria avaliando propostas para uma App Store voltada a agentes de inteligência artificial. Uma das ideias é que esses agentes sejam instalados automaticamente junto com o aplicativo baixado pelo usuário.", "por_que_importa": "Se confirmado, o movimento pode redefinir a distribuição de IA em dispositivos móveis, criando novas regras de monetização e integração que empresas de tecnologia precisarão acompanhar de perto.", "link": "https://tecnoblog.net/noticias/apple-pode-criar-uma-app-store-para-agentes-de-ia/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "07/12/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Google lança primeiro Beta do Android 18 com foco em RAM", "resumo": "O Google liberou a primeira versão Beta do Android 18 antes do esperado, trazendo otimizações no consumo de memória RAM para aparelhos com 4 GB e 8 GB. A empresa também anunciou um novo ciclo de testes, com lançamentos quinzenais em vez de mensais.", "por_que_importa": "A antecipação do cronograma e a otimização de hardware sinalizam pressão do Google para melhorar desempenho em dispositivos de entrada, afetando estratégias de fabricantes e desenvolvedores de apps no Brasil.", "link": "https://canaltech.com.br/apps/android-18-ganha-primeiro-beta-e-foca-em-melhorias-no-consumo-de-memoria-ram/", "fonte": "Canaltech", "categoria": "Brasil", "data": "07/12/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Philips lança TV QLED gamer por R$ 2.849 no Brasil", "resumo": "A Philips anunciou duas novas Smart TVs 4K no Brasil: a Série 7811, com painel QLED de 50 polegadas, recursos para jogos e sistema Titan OS, por R$ 2.849; e a Série 7011, de 58 polegadas com Google TV, por R$ 3.449. Os lançamentos ampliam o portfólio da marca com foco em resolução 4K UHD e conectividade inteligente.", "por_que_importa": "Mostra a pressão de preço no segmento de TVs com recursos premium (QLED, gaming) acessíveis, intensificando a competição por market share no varejo brasileiro.", "link": "https://canaltech.com.br/tv/nova-tv-qled-da-philips-tem-recursos-gamer-e-custa-r-2849-no-brasil/", "fonte": "Canaltech", "categoria": "Brasil", "data": "07/12/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Canva reduz custos de IA ao alugar GPUs em vez de pagar por token", "resumo": "O Canva adaptou um modelo de IA da Alibaba para rodar em GPUs próprias alugadas, em vez de pagar por uso via API de terceiros. Com isso, a empresa cortou em 85% os gastos relacionados à revisão de imagens feita por inteligência artificial.", "por_que_importa": "Mostra uma alternativa viável para empresas que usam IA em larga escala reduzirem custos operacionais, migrando de modelos pagos por token para infraestrutura própria com modelos open source.", "link": "https://tecnoblog.net/noticias/canva-economiza-uma-nota-ao-alugar-gpus-em-vez-de-pagar-por-tokens/", "fonte": "Tecnoblog", "categoria": "Brasil", "data": "07/12/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Brasil contrata R$ 15 bi em baterias para energia renovável", "resumo": "Um leilão inédito do governo federal contratou 2,17 GW em potência de baterias, com 17 empresas vencedoras e 69 projetos em nove estados. O fornecimento deve começar em agosto de 2028, com contratos de 15 anos, permitindo armazenar excedentes de energia solar e eólica.", "por_que_importa": "O investimento abre espaço para empresas de tecnologia e energia desenvolverem soluções de gestão inteligente de armazenamento e distribuição energética, criando oportunidades de negócio em software, IoT e otimização de redes elétricas.", "link": "https://canaltech.com.br/eletro/brasil-vai-estocar-vento-e-sol-com-r-15-bilhoes-em-baterias/", "fonte": "Canaltech", "categoria": "Brasil", "data": "07/12/2026", "cor": "#B0805A", "selo_bg": "#F7EEE7", "selo_texto": "#6B4A2E"}, {"titulo": "Startup Anything encerra construtor de apps com IA após avaliação de US$ 100 mi", "resumo": "A Anything, que ganhou destaque com seu construtor de apps baseado em IA (vibe-coding), anunciou o encerramento da ferramenta apenas um ano após atingir uma avaliação de US$ 100 milhões. A empresa está orientando seus clientes a migrarem para a concorrente Replit.", "por_que_importa": "O caso expõe a fragilidade de modelos de negócio baseados em hype de IA generativa e reforça a consolidação do mercado de ferramentas no-code/low-code em torno de players mais consolidados como a Replit.", "link": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/", "fonte": "TechCrunch AI", "categoria": "Mercado & Negócios", "data": "06/12/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "Apple pode criar uma App Store para agentes de IA", "resumo": "Segundo Mark Gurman, da Bloomberg, a Apple estuda ir além de apenas integrar serviços de terceiros à Siri, possivelmente criando uma seção dedicada a agentes de IA dentro da App Store. A ideia reforça os esforços da empresa para transformar a Siri em um assistente totalmente agentivo.", "por_que_importa": "Se confirmado, o movimento pode abrir um novo canal de distribuição e monetização para empresas que desenvolvem agentes de IA dentro do ecossistema Apple.", "link": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store", "fonte": "The Verge - AI", "categoria": "Mercado & Negócios", "data": "06/12/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "YouTube corta monetização de músicas geradas por IA", "resumo": "O YouTube anunciou que vai desmonetizar músicas totalmente geradas por IA na plataforma, seguindo medidas semelhantes já adotadas por Tidal e Deezer. Além disso, a empresa lançou uma ferramenta de detecção de semelhança para identificar imitações de voz de artistas feitas por IA, expandindo um recurso que já existia para vídeos.", "por_que_importa": "Sinaliza uma tendência das grandes plataformas de conteúdo em restringir monetização de IA generativa não autorizada, pressionando empresas de mídia e música a investirem em detecção e governança de conteúdo sintético.", "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music", "fonte": "The Verge - AI", "categoria": "Mercado & Negócios", "data": "06/12/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "CEO da Odyssey explica como treinar robôs com IA", "resumo": "Em episódio do podcast Decoder gravado ao vivo na AWS re:Invent, Oliver Cameron, CEO da Odyssey, fala sobre o desenvolvimento de 'world models' capazes de controlar robôs e dispositivos mecânicos no mundo real. Cameron traz sua experiência prévia em carros autônomos para discutir os desafios de treinar sistemas de IA física.", "por_que_importa": "World models aplicados à robótica podem acelerar a automação física em setores como logística e manufatura, abrindo espaço para novos produtos de IA embarcada.", "link": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation", "fonte": "The Verge - AI", "categoria": "Mercado & Negócios", "data": "05/12/2026", "cor": "#1D9E75", "selo_bg": "#DFF5F0", "selo_texto": "#0F6E56"}, {"titulo": "OpenAI amplia acesso de IA para servidores públicos da Califórnia", "resumo": "A OpenAI anunciou condições especiais para agências estaduais e municipais elegíveis da Califórnia acessarem o ChatGPT Enterprise, sem taxa mensal por usuário e com 50% de desconto no uso. O objetivo é facilitar a adoção de IA generativa no setor público local.", "por_que_importa": "Mostra como fornecedores de IA estão criando modelos comerciais específicos para o setor público, uma tendência que pode inspirar parcerias semelhantes entre governos e empresas de tecnologia no Brasil.", "link": "https://openai.com/index/expanding-ai-access-california-government", "fonte": "OpenAI News", "categoria": "Labs & Modelos", "data": "04/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Sierra usa Codex e reduz 3 meses de trabalho a 2 dias", "resumo": "A Sierra utilizou o Codex, da OpenAI, para construir e escalar uma plataforma interna de IA que ajuda funcionários a encontrar respostas, preparar reuniões e produzir código. O que levaria meses de desenvolvimento foi concluído em apenas dois dias.", "por_que_importa": "Mostra o potencial de ferramentas de codificação com IA para acelerar drasticamente o desenvolvimento interno e reduzir custos operacionais em empresas de tecnologia.", "link": "https://openai.com/business/customer-stories/sierra-internal-ai-codex", "fonte": "OpenAI News", "categoria": "Labs & Modelos", "data": "04/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Estudo da IDC mede valor do Claude Code para empresas", "resumo": "A Anthropic patrocinou um estudo da IDC que analisou como quatro grandes empresas americanas (dos setores financeiro, industrial, saúde e serviços profissionais) usam o Claude Code no ciclo de desenvolvimento de software. O levantamento estima ganhos em tempo economizado por desenvolvedores, velocidade de entrega e modernização de código legado.", "por_que_importa": "Fornece dados concretos de ROI para justificar investimentos em agentes de codificação por IA, ajudando líderes de tecnologia a priorizar onde aplicar essas ferramentas no SDLC.", "link": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code", "fonte": "Anthropic News (comunidade)", "categoria": "Labs & Modelos", "data": "03/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Gemini API agora permite mudar instruções durante a conversa", "resumo": "O Google lançou em preview um novo recurso na API do Gemini que permite alterar instruções e ferramentas no meio de uma conversa, sem precisar reiniciar o contexto. Isso dá mais flexibilidade para ajustar o comportamento do modelo dinamicamente conforme a interação evolui.", "por_que_importa": "Permite criar agentes e assistentes mais adaptáveis em produção, reduzindo retrabalho e custos de reprocessamento em fluxos conversacionais complexos.", "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/", "fonte": "Google AI Blog", "categoria": "Labs & Modelos", "data": "03/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Como equilibrar autonomia e supervisão humana na IA", "resumo": "O artigo discute como empresas devem decidir o nível de autoridade concedido a sistemas de IA, questionando se a supervisão humana realmente melhora os resultados. Com a Gartner prevendo que a IA resolverá 80% dos problemas comuns de atendimento ao cliente até 2029, a definição dessa fronteira entre assistência e autonomia se torna estratégica.", "por_que_importa": "Definir corretamente o grau de autonomia da IA pode reduzir custos operacionais sem comprometer a qualidade do atendimento, impactando diretamente a experiência do cliente e a eficiência dos produtos.", "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/", "fonte": "MIT Technology Review - AI", "categoria": "Pesquisa & Tendências", "data": "03/12/2026", "cor": "#7F77DD", "selo_bg": "#EDEAFB", "selo_texto": "#3C3489"}, {"titulo": "Google destaca 3 tendências de uso do Gemini no Natal", "resumo": "O Google AI Blog apresenta três formas populares de usar o Gemini durante as festas de fim de ano, incluindo ideias de presentes, sugestões de receitas a partir de fotos de ingredientes e dicas de viagem. O post traz exemplos de prompts para inspirar os usuários a explorar essas funcionalidades.", "por_que_importa": "Mostra como a Google está posicionando o Gemini como assistente do dia a dia em cenários de consumo, um caminho relevante para produtos de IA generativa voltados ao varejo e experiência do usuário.", "link": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/", "fonte": "Google AI Blog", "categoria": "Labs & Modelos", "data": "03/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Repensando a governança de IA em escala empresarial", "resumo": "O artigo defende que a governança de IA deve ser incorporada desde a concepção dos sistemas, assim como um bom design torna processos complexos invisíveis ao usuário. A ideia central é que controles e supervisão eficazes não devem ser percebidos como obstáculos, mas sim como parte natural da arquitetura da solução.", "por_que_importa": "Empresas que tratarem governança como parte do design de produtos de IA, e não como camada posterior, ganham vantagem em conformidade, confiança do usuário e velocidade de escalonamento.", "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/", "fonte": "MIT Technology Review - AI", "categoria": "Pesquisa & Tendências", "data": "03/12/2026", "cor": "#7F77DD", "selo_bg": "#EDEAFB", "selo_texto": "#3C3489"}, {"titulo": "Claude agora roda on-premises via AWS AI Factories", "resumo": "A Anthropic lançou uma opção para empresas rodarem o Claude em seus próprios data centers, por meio de uma implantação dedicada construída e operada pela AWS. O cliente fornece espaço físico, energia e refrigeração, enquanto a AWS garante os mesmos padrões de segurança e operação de uma Região AWS, com o modelo servido via Amazon Bedrock.", "por_que_importa": "Abre caminho para setores regulados e com requisitos de soberania de dados adotarem IA generativa avançada sem depender de nuvem pública, ampliando o mercado endereçável para integrações corporativas.", "link": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories", "fonte": "Anthropic News (comunidade)", "categoria": "Labs & Modelos", "data": "02/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Agentes gerenciados da Claude chegam ao Amazon Bedrock", "resumo": "A Anthropic lançou em preview público os Claude Managed Agents para Amazon Bedrock, permitindo criar e operar agentes de IA diretamente na infraestrutura da AWS. A solução simplifica a implantação de agentes baseados em Claude com gerenciamento integrado pela própria plataforma.", "por_que_importa": "Facilita a adoção corporativa de agentes de IA ao reduzir a complexidade de infraestrutura, acelerando projetos de automação para empresas já no ecossistema AWS.", "link": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock", "fonte": "Anthropic News (comunidade)", "categoria": "Labs & Modelos", "data": "02/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}, {"titulo": "Momentic cria testes de software que se adaptam a mudanças no produto", "resumo": "A Momentic utiliza os modelos GPT-6.2 Sol e GPT-6 Luna para criar agentes de IA capazes de testar fluxos de trabalho, caçar bugs e diagnosticar falhas automaticamente. Isso permite que esses testes se ajustem conforme o produto evolui, sem exigir manutenção manual constante.", "por_que_importa": "Automatizar testes adaptativos reduz custo de QA e acelera ciclos de desenvolvimento, liberando engenheiros para focar em inovação em vez de manutenção de testes.", "link": "https://openai.com/business/customer-stories/momentic", "fonte": "OpenAI News", "categoria": "Labs & Modelos", "data": "02/12/2026", "cor": "#E08D2D", "selo_bg": "#FDEEDC", "selo_texto": "#8A4B12"}]</script>
+  <script>
+    const artigos = JSON.parse(document.getElementById('dados-artigos').textContent);
+    const categorias = [{"nome": "Mercado & Negócios", "cor": "#1D9E75"}, {"nome": "Brasil", "cor": "#B0805A"}, {"nome": "Pesquisa & Tendências", "cor": "#7F77DD"}, {"nome": "Labs & Modelos", "cor": "#E08D2D"}];
+    const CHAVE_FAVORITOS = 'ai-digest-favoritos-boletimdeia';
+
+    let favoritos = new Set(JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) || '[]'));
+    let categoriaAtiva = 'todas';
+    let somenteFavoritos = false;
+    let termoBusca = '';
+
+    function salvarFavoritos() {
+      localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify([...favoritos]));
+    }
+
+    function escaparHtml(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto || '';
+      return div.innerHTML;
+    }
+
+    function normalizar(texto) {
+      return (texto || '').toLowerCase();
+    }
+
+    function artigosFiltrados() {
+      return artigos.filter(a => {
+        if (somenteFavoritos && !favoritos.has(a.link)) return false;
+        if (categoriaAtiva !== 'todas' && a.categoria !== categoriaAtiva) return false;
+        if (termoBusca) {
+          const texto = normalizar(a.titulo + ' ' + a.resumo + ' ' + a.fonte);
+          if (!texto.includes(normalizar(termoBusca))) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizarFiltros() {
+      const container = document.getElementById('filtros');
+      let html = '<span class="chip todas-chip" data-cat="todas">todas</span>';
+      categorias.forEach(cat => {
+        html += `<span class="chip" data-cat="${escaparHtml(cat.nome)}"><span class="ponto" style="background:${cat.cor}"></span>${escaparHtml(cat.nome)}</span>`;
+      });
+      html += '<span class="chip favoritos-chip" data-cat="__favoritos__">&#9733; favoritos</span>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.cat;
+          if (cat === '__favoritos__') {
+            somenteFavoritos = !somenteFavoritos;
+          } else {
+            categoriaAtiva = cat;
+          }
+          atualizarEstadoChips();
+          renderizarLista();
+        });
+      });
+      atualizarEstadoChips();
+    }
+
+    function atualizarEstadoChips() {
+      document.querySelectorAll('.chip').forEach(chip => {
+        const cat = chip.dataset.cat;
+        if (cat === '__favoritos__') {
+          chip.classList.toggle('ativo', somenteFavoritos);
+        } else {
+          chip.classList.toggle('ativo', cat === categoriaAtiva);
+        }
+      });
+    }
+
+    function cardHtml(a) {
+      const ehFavorito = favoritos.has(a.link);
+      const porQue = a.por_que_importa
+        ? `<p class="por-que"><strong>Por que importa:</strong> ${escaparHtml(a.por_que_importa)}</p>`
+        : '';
+      return `
+      <article class="card" style="--card-cor:${a.cor}">
+        <div class="card-topo">
+          <div class="card-meta">
+            <span class="selo" style="background:${a.selo_bg};color:${a.selo_texto}">${escaparHtml(a.categoria)}</span>
+            <span>${escaparHtml(a.fonte)}</span>
+            ${a.data ? `<span>${a.data}</span>` : ''}
+          </div>
+          <button class="favorito-btn ${ehFavorito ? 'ativo' : ''}" data-link="${escaparHtml(a.link)}" aria-label="Favoritar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="${ehFavorito ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+        <h3>${a.link && a.link.startsWith('http') ? `<a href="${escaparHtml(a.link)}" target="_blank" rel="noopener">${escaparHtml(a.titulo)}</a>` : escaparHtml(a.titulo)}</h3>
+        <p class="resumo">${escaparHtml(a.resumo)}</p>
+        ${porQue}
+      </article>
+      `;
+    }
+
+    function renderizarLista() {
+      const lista = artigosFiltrados();
+      const container = document.getElementById('lista-artigos');
+      const contador = document.getElementById('contador');
+
+      contador.textContent = lista.length + (lista.length === 1 ? ' notícia exibida' : ' notícias exibidas');
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="vazio">
+            <p><strong>Nenhum sinal encontrado com esses filtros.</strong></p>
+            <p>Tente limpar a busca ou escolher outra categoria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(cardHtml).join('');
+
+      container.querySelectorAll('.favorito-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const link = btn.dataset.link;
+          if (favoritos.has(link)) {
+            favoritos.delete(link);
+          } else {
+            favoritos.add(link);
+          }
+          salvarFavoritos();
+          renderizarLista();
+        });
+      });
+    }
+
+    document.getElementById('campo-busca').addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      renderizarLista();
+    });
+
+    renderizarFiltros();
+    renderizarLista();
+  </script>
+</body>
+</html>
